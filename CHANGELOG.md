@@ -4,6 +4,10 @@ Every published version, newest first. This file is on the publish
 allow-list, so it travels with the package: it is the only thing a
 consumer deciding whether to upgrade can read.
 
+## 0.1.1 — 2026-11-02
+
+The dependency on calendar-nv is raised to ^0.2.1, whose newest release builds without warnings; 0.1.0 resolved an older release that warned.  No signature and no behaviour changed.
+
 ## 0.1.0 — 2026-09-27
 
 humantime's grammar in both directions, the arithmetic over the length

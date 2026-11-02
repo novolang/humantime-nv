@@ -1,6 +1,6 @@
 [package]
 name        = "humantime-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "humantime's grammar in both directions: \"2h 30m\", \"1.5s\", \"250ms\" and \"1y 2months\" into a length of time, and a length back into the shortest spelling that means exactly it — plus a rounded one a person reads, and the RFC 3339 timestamp half over calendar-nv's civil types with no clock in it."
 license     = "Apache-2.0"
 
@@ -42,4 +42,4 @@ novo        = ">= 0.13.0"
 # writes, `CivilDate`, `CivilTime` and `CivilDateTime`, and the signed
 # `TimeDelta` that `htstamp.to_time_delta` crosses to.  It is `core`,
 # like this package, so the layer rule holds.
-calendar-nv = "^0.2.0"
+calendar-nv = "^0.2.1"
