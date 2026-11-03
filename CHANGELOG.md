@@ -8,6 +8,8 @@ consumer deciding whether to upgrade can read.
 
 The dependency on calendar-nv is raised to ^0.2.1, whose newest release builds without warnings; 0.1.0 resolved an older release that warned.  No signature and no behaviour changed.
 
+This release requires novo 0.23.0 or later.
+
 ## 0.1.0 — 2026-09-27
 
 humantime's grammar in both directions, the arithmetic over the length
