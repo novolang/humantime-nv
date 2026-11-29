@@ -4,6 +4,13 @@ Every published version, newest first. This file is on the publish
 allow-list, so it travels with the package: it is the only thing a
 consumer deciding whether to upgrade can read.
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- The private `is_digit` and `is_space` of `humantime` are `ascii.is_digit` and `ascii.is_blank`, and `is_unit_byte` tests the letters with `ascii.is_alpha`, 8 lines.  No signature or answer of the package changed.
+- The toolchain floor is 0.26.3, the release that has these calls.
+
 ## 0.1.1 — 2026-11-02
 
 The dependency on calendar-nv is raised to ^0.2.1, whose newest release builds without warnings; 0.1.0 resolved an older release that warned.  No signature and no behaviour changed.

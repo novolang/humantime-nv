@@ -181,30 +181,22 @@ fn unit_length(u: Int) -> HtDuration
 fn at(s: Str, i: Int) -> Int
     str.byte_at_or(s, i, -1)
 
-// Whether a byte is an ASCII digit.
-fn is_digit(b: Int) -> Bool
-    b >= '0' and b <= '9'
-
-// Whether a byte is a space or a tab.
-fn is_space(b: Int) -> Bool
-    b == ' ' or b == '\t'
-
 // Whether a byte can be part of a unit's spelling: an ASCII letter, or
 // either byte of `µ` in UTF-8 (0xC2 0xB5).
 fn is_unit_byte(b: Int) -> Bool
-    b >= 'a' and b <= 'z' or b >= 'A' and b <= 'Z' or b == 194 or b == 181
+    ascii.is_alpha(b) or b == 194 or b == 181
 
 // The offset of the first byte at or after `i` that is not space.
 fn skip_space(s: Str, i: Int) -> Int
     var j = i
-    while is_space(at(s, j))
+    while ascii.is_blank(at(s, j))
         j = j + 1
     j
 
 // The offset of the first byte at or after `i` that is not a digit.
 fn end_of_digits(s: Str, i: Int) -> Int
     var j = i
-    while is_digit(at(s, j))
+    while ascii.is_digit(at(s, j))
         j = j + 1
     j
 
@@ -289,7 +281,7 @@ fn parse_with(s: Str, whole_secs: Bool) -> Result<HtDuration, HtError>
     var total = htdur.zero()
     while at(s, i) >= 0
         let b = at(s, i)
-        if not is_digit(b)
+        if not ascii.is_digit(b)
             if is_unit_byte(b)
                 return Err(HtUnitWithoutNumber(i))
             return Err(HtBadCharacter(i, b))
@@ -302,7 +294,7 @@ fn parse_with(s: Str, whole_secs: Bool) -> Result<HtDuration, HtError>
         var frac = 0
         var scale = 1
         if at(s, i) == '.'
-            if whole_secs or not is_digit(at(s, i + 1))
+            if whole_secs or not ascii.is_digit(at(s, i + 1))
                 return Err(HtBadCharacter(i, '.'))
             let frac_end = end_of_digits(s, i + 1)
             let (f, sc) = fraction_value(s, i + 1, frac_end)
@@ -312,7 +304,7 @@ fn parse_with(s: Str, whole_secs: Bool) -> Result<HtDuration, HtError>
         i = skip_space(s, i)
         let unit_end = end_of_unit(s, i)
         if unit_end == i
-            if i >= n or is_digit(at(s, i))
+            if i >= n or ascii.is_digit(at(s, i))
                 return Err(HtNumberWithoutUnit(start))
             return Err(HtBadCharacter(i, at(s, i)))
         let spelling = str.slice(s, i, unit_end)

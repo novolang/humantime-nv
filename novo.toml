@@ -1,6 +1,6 @@
 [package]
 name        = "humantime-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "humantime's grammar in both directions: \"2h 30m\", \"1.5s\", \"250ms\" and \"1y 2months\" into a length of time, and a length back into the shortest spelling that means exactly it — plus a rounded one a person reads, and the RFC 3339 timestamp half over calendar-nv's civil types with no clock in it."
 license     = "Apache-2.0"
 
@@ -23,7 +23,7 @@ repository  = "https://github.com/novolang/humantime-nv"
 maintainers = ["novo-lang"]
 # 0.13.0 accepts a `@value` struct as the payload of a `Result` and of
 # an optional, and it carries `math.checked_*`.
-novo        = ">= 0.23.0"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.
